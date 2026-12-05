@@ -18,3 +18,9 @@ jobs:
         with:
           node-version: 22
       - run: node --test
+      - name: Check the demo site before it is published
+        uses: velutinous/shipcheck@main
+        with:
+          folder: docs
+          base: /siterisk/
+          fail-on: medium
