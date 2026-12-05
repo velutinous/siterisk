@@ -56,10 +56,36 @@ npx github:velutinous/siterisk example.com
 | **Cookies** | `Secure`, `HttpOnly` and `SameSite` on every cookie, with session cookies weighted higher |
 | **Page content** | Scripts, styles, frames and media loaded over HTTP, forms that submit over HTTP, password fields on unencrypted pages, third-party scripts without integrity checks |
 | **Information leaks** | Server version numbers, `X-Powered-By`, dangerous CORS settings |
+| **Email spoofing** | Whether anyone can send email that appears to come from the site's domain: SPF present and not open to everyone, DMARC present and enforced. Domains that send no mail are checked for a "reject everything" rule. |
 | **Housekeeping** | A `security.txt` contact for researchers |
 | **Exposed files** (`--deep`) | A public `.git` folder, `.env` file, `.DS_Store`, `phpinfo.php` or WordPress config backup |
 
 Each exposed-file check looks for the file's real signature, so a site that answers every address with the same page does not raise a false alarm.
+
+The email check reads public DNS records. Some networks hide those records, which would make every domain look unprotected, so `siterisk` first asks a control question it knows the answer to. If the network fails it, the email check reports nothing instead of guessing.
+
+## Get the fix, not just the finding
+
+Most header findings have the same cure on every site, so `siterisk` can write it for you in the format your host uses:
+
+```bash
+siterisk example.com --fix-for pages     # Cloudflare Pages or Netlify: a _headers file
+siterisk example.com --fix-for vercel    # vercel.json
+siterisk example.com --fix-for nginx
+siterisk example.com --fix-for apache    # .htaccess
+```
+
+```
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy-Report-Only: default-src 'self'
+```
+
+Only headers that are safe to add as they are get switched on. A strict Content-Security-Policy can break a working site, so it is offered in report-only mode: the browser tells you what it would have blocked and blocks nothing, until you have tuned it. Findings a settings file cannot fix (cookies, mixed content, email records) are counted and left to you.
 
 ## Options
 
@@ -69,6 +95,8 @@ siterisk <url> [options]
   --deep              Also look for files that should never be public.
   --json              Print the result as JSON.
   --fail-on <level>   Exit with code 1 at this level or worse: high (default), medium, low, none.
+  --fix-for <host>    Print the settings that fix the header findings: pages, vercel, nginx, apache.
+  --no-email          Skip the email spoofing check.
 ```
 
 ## Use it in CI
@@ -94,14 +122,15 @@ Exit codes: `0` passed, `1` findings at or above the chosen level, `2` the site 
 ## Use it from code
 
 ```js
-import { scan } from "siterisk";
+import { scan, fixFor } from "siterisk";
 
 const { grade, findings } = await scan("example.com");
+const { config } = fixFor(findings, "nginx");   // also exported: the settings that fix the header findings
 ```
 
 ## Use it responsibly
 
-The default scan is passive. It requests the page the way a browser would, plus `security.txt`, and reads what comes back.
+The default scan is passive. It requests the page the way a browser would, plus `security.txt`, looks up the domain's public email records in DNS, and reads what comes back.
 
 `--deep` requests a handful of specific file paths. Only run it on sites you own or have written permission to test. `siterisk` never tries passwords, never sends attack payloads, and never attempts to exploit anything it finds.
 
