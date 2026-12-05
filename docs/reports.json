@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T07:19:52.606Z",
+  "generated": "2026-12-05T07:21:50.512Z",
   "reports": [
     {
       "site": "github.com",
@@ -22,7 +22,19 @@
           "detail": "Embedded content is free to ask for the camera, microphone or location.",
           "fix": "Add: Permissions-Policy: camera=(), microphone=(), geolocation=()"
         }
-      ]
+      ],
+      "email": {
+        "domain": "github.com",
+        "mx": true,
+        "spf": {
+          "records": 1,
+          "all": "~",
+          "redirect": false
+        },
+        "dmarc": {
+          "policy": "quarantine"
+        }
+      }
     },
     {
       "site": "cloudflare.com",
@@ -66,7 +78,19 @@
           "detail": "1 of 2 external scripts have no integrity attribute, for example https://ot.www.cloudflare.com/ot/scripttemplates/otSDKStub.js",
           "fix": "Add integrity and crossorigin attributes, or host the scripts yourself."
         }
-      ]
+      ],
+      "email": {
+        "domain": "cloudflare.com",
+        "mx": true,
+        "spf": {
+          "records": 1,
+          "all": "-",
+          "redirect": false
+        },
+        "dmarc": {
+          "policy": "reject"
+        }
+      }
     },
     {
       "site": "mozilla.org",
@@ -96,7 +120,19 @@
           "detail": "Embedded content is free to ask for the camera, microphone or location.",
           "fix": "Add: Permissions-Policy: camera=(), microphone=(), geolocation=()"
         }
-      ]
+      ],
+      "email": {
+        "domain": "mozilla.org",
+        "mx": true,
+        "spf": {
+          "records": 1,
+          "all": "~",
+          "redirect": false
+        },
+        "dmarc": {
+          "policy": "reject"
+        }
+      }
     },
     {
       "site": "wikipedia.org",
@@ -168,7 +204,19 @@
           "detail": "Embedded content is free to ask for the camera, microphone or location.",
           "fix": "Add: Permissions-Policy: camera=(), microphone=(), geolocation=()"
         }
-      ]
+      ],
+      "email": {
+        "domain": "wikipedia.org",
+        "mx": true,
+        "spf": {
+          "records": 1,
+          "all": "~",
+          "redirect": false
+        },
+        "dmarc": {
+          "policy": "reject"
+        }
+      }
     },
     {
       "site": "nodejs.org",
@@ -212,7 +260,19 @@
           "detail": "Embedded content is free to ask for the camera, microphone or location.",
           "fix": "Add: Permissions-Policy: camera=(), microphone=(), geolocation=()"
         }
-      ]
+      ],
+      "email": {
+        "domain": "nodejs.org",
+        "mx": true,
+        "spf": {
+          "records": 1,
+          "all": "-",
+          "redirect": false
+        },
+        "dmarc": {
+          "policy": "reject"
+        }
+      }
     },
     {
       "site": "stackoverflow.com",
@@ -242,7 +302,19 @@
           "detail": "Researchers who find a problem have no listed way to report it.",
           "fix": "Publish /.well-known/security.txt with a contact address."
         }
-      ]
+      ],
+      "email": {
+        "domain": "stackoverflow.com",
+        "mx": true,
+        "spf": {
+          "records": 1,
+          "all": "~",
+          "redirect": false
+        },
+        "dmarc": {
+          "policy": "reject"
+        }
+      }
     },
     {
       "site": "bbc.co.uk",
@@ -258,7 +330,19 @@
           "detail": "55 of 55 external scripts have no integrity attribute, for example https://static.files.bbci.co.uk/core/bundle-vendor-optimizely.2bfa82918839199490db.js",
           "fix": "Add integrity and crossorigin attributes, or host the scripts yourself."
         }
-      ]
+      ],
+      "email": {
+        "domain": "bbc.co.uk",
+        "mx": true,
+        "spf": {
+          "records": 1,
+          "all": "~",
+          "redirect": false
+        },
+        "dmarc": {
+          "policy": "reject"
+        }
+      }
     },
     {
       "site": "example.com",
@@ -323,7 +407,19 @@
           "detail": "Researchers who find a problem have no listed way to report it.",
           "fix": "Publish /.well-known/security.txt with a contact address."
         }
-      ]
+      ],
+      "email": {
+        "domain": "example.com",
+        "mx": false,
+        "spf": {
+          "records": 1,
+          "all": "-",
+          "redirect": false
+        },
+        "dmarc": {
+          "policy": "reject"
+        }
+      }
     }
   ]
 }
