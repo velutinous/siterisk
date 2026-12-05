@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { scan } from "../lib/scan.js";
 import { fixFor, HOSTS } from "../lib/fixes.js";
+import { describeEmail } from "../lib/checks.js";
 
 const args = process.argv.slice(2);
 const flags = new Set(args.filter((a) => a.startsWith("-")));
@@ -61,6 +62,7 @@ try {
   } else {
     console.log(`\n  ${paint("1", result.url)}`);
     console.log(`  Grade ${paint(GRADE[result.grade], result.grade)}  ${paint("2", `${result.points}/100`)}\n`);
+    if (!flags.has("--no-email") && result.email) console.log(`  ${paint("2", `Email: ${describeEmail(result.email).text}`)}\n`);
     if (!result.findings.length) console.log("  No problems found.\n");
     for (const f of result.findings) {
       console.log(`  ${STYLE[f.severity](f.severity.toUpperCase().padEnd(6))} ${f.title}`);

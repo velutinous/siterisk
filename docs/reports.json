@@ -34,6 +34,32 @@
         "dmarc": {
           "policy": "quarantine"
         }
+      },
+      "emailStatus": {
+        "state": "protected",
+        "text": "Forged email from github.com is sent to spam. It publishes who may send its mail (SPF) and what to do with fakes (DMARC, quarantine)."
+      },
+      "fixes": {
+        "pages": {
+          "config": "/*\n  Permissions-Policy: camera=(), microphone=(), geolocation=()",
+          "fixed": 1,
+          "trial": false
+        },
+        "vercel": {
+          "config": "{\n  \"headers\": [\n    {\n      \"source\": \"/(.*)\",\n      \"headers\": [\n        {\n          \"key\": \"Permissions-Policy\",\n          \"value\": \"camera=(), microphone=(), geolocation=()\"\n        }\n      ]\n    }\n  ]\n}",
+          "fixed": 1,
+          "trial": false
+        },
+        "nginx": {
+          "config": "add_header Permissions-Policy \"camera=(), microphone=(), geolocation=()\" always;",
+          "fixed": 1,
+          "trial": false
+        },
+        "apache": {
+          "config": "<IfModule mod_headers.c>\n  Header always set Permissions-Policy \"camera=(), microphone=(), geolocation=()\"\n</IfModule>",
+          "fixed": 1,
+          "trial": false
+        }
       }
     },
     {
@@ -90,7 +116,12 @@
         "dmarc": {
           "policy": "reject"
         }
-      }
+      },
+      "emailStatus": {
+        "state": "protected",
+        "text": "Forged email from cloudflare.com is rejected. It publishes who may send its mail (SPF) and what to do with fakes (DMARC, reject)."
+      },
+      "fixes": null
     },
     {
       "site": "mozilla.org",
@@ -131,6 +162,32 @@
         },
         "dmarc": {
           "policy": "reject"
+        }
+      },
+      "emailStatus": {
+        "state": "protected",
+        "text": "Forged email from mozilla.org is rejected. It publishes who may send its mail (SPF) and what to do with fakes (DMARC, reject)."
+      },
+      "fixes": {
+        "pages": {
+          "config": "/*\n  Permissions-Policy: camera=(), microphone=(), geolocation=()",
+          "fixed": 1,
+          "trial": false
+        },
+        "vercel": {
+          "config": "{\n  \"headers\": [\n    {\n      \"source\": \"/(.*)\",\n      \"headers\": [\n        {\n          \"key\": \"Permissions-Policy\",\n          \"value\": \"camera=(), microphone=(), geolocation=()\"\n        }\n      ]\n    }\n  ]\n}",
+          "fixed": 1,
+          "trial": false
+        },
+        "nginx": {
+          "config": "add_header Permissions-Policy \"camera=(), microphone=(), geolocation=()\" always;",
+          "fixed": 1,
+          "trial": false
+        },
+        "apache": {
+          "config": "<IfModule mod_headers.c>\n  Header always set Permissions-Policy \"camera=(), microphone=(), geolocation=()\"\n</IfModule>",
+          "fixed": 1,
+          "trial": false
         }
       }
     },
@@ -216,6 +273,32 @@
         "dmarc": {
           "policy": "reject"
         }
+      },
+      "emailStatus": {
+        "state": "protected",
+        "text": "Forged email from wikipedia.org is rejected. It publishes who may send its mail (SPF) and what to do with fakes (DMARC, reject)."
+      },
+      "fixes": {
+        "pages": {
+          "config": "/*\n  X-Frame-Options: SAMEORIGIN\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy-Report-Only: default-src 'self'",
+          "fixed": 4,
+          "trial": true
+        },
+        "vercel": {
+          "config": "{\n  \"headers\": [\n    {\n      \"source\": \"/(.*)\",\n      \"headers\": [\n        {\n          \"key\": \"X-Frame-Options\",\n          \"value\": \"SAMEORIGIN\"\n        },\n        {\n          \"key\": \"X-Content-Type-Options\",\n          \"value\": \"nosniff\"\n        },\n        {\n          \"key\": \"Referrer-Policy\",\n          \"value\": \"strict-origin-when-cross-origin\"\n        },\n        {\n          \"key\": \"Permissions-Policy\",\n          \"value\": \"camera=(), microphone=(), geolocation=()\"\n        },\n        {\n          \"key\": \"Content-Security-Policy-Report-Only\",\n          \"value\": \"default-src 'self'\"\n        }\n      ]\n    }\n  ]\n}",
+          "fixed": 4,
+          "trial": true
+        },
+        "nginx": {
+          "config": "add_header X-Frame-Options \"SAMEORIGIN\" always;\nadd_header X-Content-Type-Options \"nosniff\" always;\nadd_header Referrer-Policy \"strict-origin-when-cross-origin\" always;\nadd_header Permissions-Policy \"camera=(), microphone=(), geolocation=()\" always;\nadd_header Content-Security-Policy-Report-Only \"default-src 'self'\" always;",
+          "fixed": 4,
+          "trial": true
+        },
+        "apache": {
+          "config": "<IfModule mod_headers.c>\n  Header always set X-Frame-Options \"SAMEORIGIN\"\n  Header always set X-Content-Type-Options \"nosniff\"\n  Header always set Referrer-Policy \"strict-origin-when-cross-origin\"\n  Header always set Permissions-Policy \"camera=(), microphone=(), geolocation=()\"\n  Header always set Content-Security-Policy-Report-Only \"default-src 'self'\"\n</IfModule>",
+          "fixed": 4,
+          "trial": true
+        }
       }
     },
     {
@@ -272,6 +355,32 @@
         "dmarc": {
           "policy": "reject"
         }
+      },
+      "emailStatus": {
+        "state": "protected",
+        "text": "Forged email from nodejs.org is rejected. It publishes who may send its mail (SPF) and what to do with fakes (DMARC, reject)."
+      },
+      "fixes": {
+        "pages": {
+          "config": "/*\n  X-Frame-Options: SAMEORIGIN\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy-Report-Only: default-src 'self'",
+          "fixed": 3,
+          "trial": true
+        },
+        "vercel": {
+          "config": "{\n  \"headers\": [\n    {\n      \"source\": \"/(.*)\",\n      \"headers\": [\n        {\n          \"key\": \"X-Frame-Options\",\n          \"value\": \"SAMEORIGIN\"\n        },\n        {\n          \"key\": \"Referrer-Policy\",\n          \"value\": \"strict-origin-when-cross-origin\"\n        },\n        {\n          \"key\": \"Permissions-Policy\",\n          \"value\": \"camera=(), microphone=(), geolocation=()\"\n        },\n        {\n          \"key\": \"Content-Security-Policy-Report-Only\",\n          \"value\": \"default-src 'self'\"\n        }\n      ]\n    }\n  ]\n}",
+          "fixed": 3,
+          "trial": true
+        },
+        "nginx": {
+          "config": "add_header X-Frame-Options \"SAMEORIGIN\" always;\nadd_header Referrer-Policy \"strict-origin-when-cross-origin\" always;\nadd_header Permissions-Policy \"camera=(), microphone=(), geolocation=()\" always;\nadd_header Content-Security-Policy-Report-Only \"default-src 'self'\" always;",
+          "fixed": 3,
+          "trial": true
+        },
+        "apache": {
+          "config": "<IfModule mod_headers.c>\n  Header always set X-Frame-Options \"SAMEORIGIN\"\n  Header always set Referrer-Policy \"strict-origin-when-cross-origin\"\n  Header always set Permissions-Policy \"camera=(), microphone=(), geolocation=()\"\n  Header always set Content-Security-Policy-Report-Only \"default-src 'self'\"\n</IfModule>",
+          "fixed": 3,
+          "trial": true
+        }
       }
     },
     {
@@ -314,6 +423,32 @@
         "dmarc": {
           "policy": "reject"
         }
+      },
+      "emailStatus": {
+        "state": "protected",
+        "text": "Forged email from stackoverflow.com is rejected. It publishes who may send its mail (SPF) and what to do with fakes (DMARC, reject)."
+      },
+      "fixes": {
+        "pages": {
+          "config": "/*\n  Strict-Transport-Security: max-age=31536000; includeSubDomains",
+          "fixed": 1,
+          "trial": false
+        },
+        "vercel": {
+          "config": "{\n  \"headers\": [\n    {\n      \"source\": \"/(.*)\",\n      \"headers\": [\n        {\n          \"key\": \"Strict-Transport-Security\",\n          \"value\": \"max-age=31536000; includeSubDomains\"\n        }\n      ]\n    }\n  ]\n}",
+          "fixed": 1,
+          "trial": false
+        },
+        "nginx": {
+          "config": "add_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;",
+          "fixed": 1,
+          "trial": false
+        },
+        "apache": {
+          "config": "<IfModule mod_headers.c>\n  Header always set Strict-Transport-Security \"max-age=31536000; includeSubDomains\"\n</IfModule>",
+          "fixed": 1,
+          "trial": false
+        }
       }
     },
     {
@@ -342,7 +477,12 @@
         "dmarc": {
           "policy": "reject"
         }
-      }
+      },
+      "emailStatus": {
+        "state": "protected",
+        "text": "Forged email from bbc.co.uk is rejected. It publishes who may send its mail (SPF) and what to do with fakes (DMARC, reject)."
+      },
+      "fixes": null
     },
     {
       "site": "example.com",
@@ -418,6 +558,32 @@
         },
         "dmarc": {
           "policy": "reject"
+        }
+      },
+      "emailStatus": {
+        "state": "protected",
+        "text": "example.com does not receive email, and tells the world to reject mail claiming to come from it."
+      },
+      "fixes": {
+        "pages": {
+          "config": "/*\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  X-Frame-Options: SAMEORIGIN\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy-Report-Only: default-src 'self'",
+          "fixed": 5,
+          "trial": true
+        },
+        "vercel": {
+          "config": "{\n  \"headers\": [\n    {\n      \"source\": \"/(.*)\",\n      \"headers\": [\n        {\n          \"key\": \"Strict-Transport-Security\",\n          \"value\": \"max-age=31536000; includeSubDomains\"\n        },\n        {\n          \"key\": \"X-Frame-Options\",\n          \"value\": \"SAMEORIGIN\"\n        },\n        {\n          \"key\": \"X-Content-Type-Options\",\n          \"value\": \"nosniff\"\n        },\n        {\n          \"key\": \"Referrer-Policy\",\n          \"value\": \"strict-origin-when-cross-origin\"\n        },\n        {\n          \"key\": \"Permissions-Policy\",\n          \"value\": \"camera=(), microphone=(), geolocation=()\"\n        },\n        {\n          \"key\": \"Content-Security-Policy-Report-Only\",\n          \"value\": \"default-src 'self'\"\n        }\n      ]\n    }\n  ]\n}",
+          "fixed": 5,
+          "trial": true
+        },
+        "nginx": {
+          "config": "add_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;\nadd_header X-Frame-Options \"SAMEORIGIN\" always;\nadd_header X-Content-Type-Options \"nosniff\" always;\nadd_header Referrer-Policy \"strict-origin-when-cross-origin\" always;\nadd_header Permissions-Policy \"camera=(), microphone=(), geolocation=()\" always;\nadd_header Content-Security-Policy-Report-Only \"default-src 'self'\" always;",
+          "fixed": 5,
+          "trial": true
+        },
+        "apache": {
+          "config": "<IfModule mod_headers.c>\n  Header always set Strict-Transport-Security \"max-age=31536000; includeSubDomains\"\n  Header always set X-Frame-Options \"SAMEORIGIN\"\n  Header always set X-Content-Type-Options \"nosniff\"\n  Header always set Referrer-Policy \"strict-origin-when-cross-origin\"\n  Header always set Permissions-Policy \"camera=(), microphone=(), geolocation=()\"\n  Header always set Content-Security-Policy-Report-Only \"default-src 'self'\"\n</IfModule>",
+          "fixed": 5,
+          "trial": true
         }
       }
     }

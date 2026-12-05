@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mailDomain, dmarcCandidates, parseSpf, parseDmarc, lookupEmail, CONTROL } from "../lib/email.js";
-import { checkEmail, runChecks } from "../lib/checks.js";
+import { checkEmail, runChecks, describeEmail } from "../lib/checks.js";
 
 const ids = (email) => checkEmail({ email }).map((f) => f.id);
 const notFound = () => Promise.reject(Object.assign(new Error("nope"), { code: "ENOTFOUND" }));
@@ -103,4 +103,28 @@ test("a resolver that hides TXT records is not trusted about missing records", a
 test("IP addresses and local names are skipped", async () => {
   const never = { resolveTxt: () => assert.fail("no lookup expected"), resolveMx: () => assert.fail("no lookup expected") };
   for (const host of ["127.0.0.1", "localhost", "intranet.local", "[::1]", "site.test"]) assert.equal(await lookupEmail(host, never), null);
+});
+
+test("the one-sentence verdict agrees with the findings", () => {
+  const cases = [
+    [{ domain: "d.test", mx: true, spf: { records: 1, all: "-" }, dmarc: { policy: "reject" } }, "protected", /rejected/],
+    [{ domain: "d.test", mx: true, spf: { records: 1, all: "~" }, dmarc: { policy: "quarantine" } }, "protected", /sent to spam/],
+    [{ domain: "d.test", mx: true, spf: null, dmarc: null }, "exposed", /Anyone can send/],
+    [{ domain: "d.test", mx: true, spf: { records: 1, all: "+" }, dmarc: { policy: "reject" } }, "exposed", /every mail server/],
+    [{ domain: "d.test", mx: true, spf: { records: 1, all: "~" }, dmarc: null }, "partly", /no DMARC/],
+    [{ domain: "d.test", mx: true, spf: { records: 1, all: "~" }, dmarc: { policy: "none" } }, "partly", /only monitors/],
+    [{ domain: "d.test", mx: true, spf: null, dmarc: { policy: "reject" } }, "partly", /no SPF/],
+    [{ domain: "d.test", mx: false, spf: { records: 1, all: "-" }, dmarc: null }, "protected", /does not receive email/],
+    [{ domain: "d.test", mx: false, spf: null, dmarc: null }, "partly", /nothing tells/],
+    [{ domain: "d.test", mx: null, spf: undefined, dmarc: undefined }, "unknown", /could not be checked/],
+    [null, "unknown", /could not be checked/],
+  ];
+  for (const [email, state, words] of cases) {
+    const verdict = describeEmail(email);
+    assert.equal(verdict.state, state, JSON.stringify(email));
+    assert.match(verdict.text, words);
+    const serious = checkEmail({ email }).some((f) => f.severity === "high" || f.severity === "medium");
+    if (state === "protected" || state === "unknown") assert.ok(!serious, `no serious finding when ${state}`);
+    if (state === "exposed") assert.ok(serious, "exposed always comes with a serious finding");
+  }
 });

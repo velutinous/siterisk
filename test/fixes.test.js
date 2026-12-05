@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { plan, fixFor, HOSTS } from "../lib/fixes.js";
+import { plan, fixFor, allFixes, HOSTS } from "../lib/fixes.js";
 import { runChecks } from "../lib/checks.js";
 
 const bare = runChecks({ url: "https://site.test/", finalUrl: "https://site.test/", headers: { "x-powered-by": "Express" }, cookies: ["session=1"], html: "", httpUpgrade: true, securityTxt: false });
@@ -49,4 +49,12 @@ test("the count of fixed findings matches the findings, not the headers", () => 
   const fix = fixFor(findings, "nginx");
   assert.equal(fix.fixed, 3);
   assert.equal(fix.config.split("\n").length, 2, "two findings share one header");
+});
+
+test("allFixes gives every host, or null when there is nothing to add", () => {
+  const all = allFixes(bare);
+  assert.deepEqual(Object.keys(all), Object.keys(HOSTS));
+  assert.equal(all.nginx.config, fixFor(bare, "nginx").config);
+  assert.equal(allFixes([]), null);
+  assert.equal(allFixes([{ id: "cookie-not-secure", severity: "low" }]), null);
 });

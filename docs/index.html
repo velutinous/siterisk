@@ -54,6 +54,18 @@
   .finding .fix { color: var(--text); }
   .fix b { color: var(--green); }
   .clean { color: var(--green); font-weight: 600; }
+  .email { margin: 10px 0 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: #0d0d14; font-size: 15px; display: flex; gap: 10px; align-items: baseline; }
+  .email i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--info); }
+  .email.e-protected i { background: var(--green); } .email.e-partly i { background: var(--medium); } .email.e-exposed i { background: var(--high); }
+  .email b { margin-right: 4px; }
+  .fixes { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 18px; }
+  .fixes h4 { margin: 0 0 4px; font-size: 17px; }
+  .fixes p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tabs button { background: #0d0d14; color: var(--muted); border: 1px solid var(--line); border-radius: 9px; padding: 6px 12px; font-size: 14px; }
+  .tabs button[aria-pressed="true"] { color: var(--text); border-color: var(--purple); box-shadow: 0 0 0 3px #7f5af033; }
+  .tabs button:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  .fixes pre { margin: 0 0 10px; padding: 14px 16px; background: #0d0d14; border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; font: 13.5px/1.6 ui-monospace, Menlo, Consolas, monospace; color: var(--text); }
   .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
   .checks div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
   .checks b { display: block; margin-bottom: 4px; }
@@ -65,7 +77,7 @@
 <body>
 <main>
   <h1>How exposed is<br><span>your website?</span></h1>
-  <p class="lead">siterisk scans any website for common security risks in a few seconds. You get a grade from A to F and a plain-English fix for every finding.</p>
+  <p class="lead">siterisk scans any website for common security risks in a few seconds. You get a grade from A to F, a plain-English fix for every finding, and the settings file that applies the fixes on your host.</p>
 
   <div class="cmd">
     <code id="command">npx github:velutinous/siterisk your-site.com</code>
@@ -89,6 +101,7 @@
     <div><b>🍪 Cookies</b><span>Secure, HttpOnly and SameSite on every cookie, with session cookies weighted higher.</span></div>
     <div><b>📄 Page content</b><span>Mixed content, insecure forms, third-party scripts without integrity checks.</span></div>
     <div><b>🕵️ Information leaks</b><span>Server version numbers, technology headers, dangerous CORS settings.</span></div>
+    <div><b>📧 Email spoofing</b><span>Whether anyone can send email that appears to come from the site's domain (SPF and DMARC).</span></div>
     <div><b>📂 Exposed files</b><span>Public .git folders, .env files and config backups, on sites you own.</span></div>
   </div>
 
@@ -130,6 +143,14 @@
     title.append(el("p", "counts", `${Number(report.points) || 0}/100 · ${count("high")} high, ${count("medium")} medium, ${count("low")} low, ${count("info")} info`));
     header.append(title);
     box.append(header);
+    const email = report.emailStatus;
+    if (email && typeof email.text === "string" && email.state !== "unknown") {
+      const line = el("p", `email e-${["protected", "partly", "exposed"].includes(email.state) ? email.state : "unknown"}`);
+      const words = el("span");
+      words.append(el("b", "", "Email:"), document.createTextNode(email.text));
+      line.append(el("i"), words);
+      box.append(line);
+    }
     if (!report.findings.length) box.append(el("p", "clean", "No problems found."));
     for (const f of report.findings) {
       const level = LEVELS.includes(f.severity) ? f.severity : "info";
@@ -141,7 +162,57 @@
       item.append(head, el("p", "", f.detail), fix);
       box.append(item);
     }
+    const fixes = fixBlock(report);
+    if (fixes) box.append(fixes);
     box.hidden = false;
+  }
+
+  const HOSTS = { pages: ["Cloudflare Pages or Netlify", "_headers"], vercel: ["Vercel", "vercel.json"], nginx: ["nginx", "the server block"], apache: ["Apache", ".htaccess"] };
+  let chosenHost = "pages";
+
+  /** The settings that fix this report's header findings, with a tab for each kind of host. */
+  function fixBlock(report) {
+    const fixes = report.fixes;
+    if (!fixes || typeof fixes !== "object") return null;
+    const hosts = Object.keys(HOSTS).filter((h) => fixes[h] && typeof fixes[h].config === "string");
+    if (!hosts.length) return null;
+    const section = el("div", "fixes");
+    const first = fixes[hosts[0]];
+    const fixed = Number(first.fixed) || 0;
+    section.append(el("h4", "", "The fix, ready to paste"));
+    const note = el("p", "", `Adding these settings clears ${fixed} of the findings above.${first.trial ? " The content security policy is in report-only mode, so it blocks nothing until it has been tuned." : ""}`);
+    const tabs = el("div", "tabs");
+    tabs.setAttribute("role", "group");
+    tabs.setAttribute("aria-label", "Where the site is hosted");
+    const code = el("pre");
+    const where = el("p");
+    const copy = el("button", "copy", "Copy settings");
+    copy.type = "button";
+    const choose = (host) => {
+      chosenHost = host;
+      for (const b of tabs.children) b.setAttribute("aria-pressed", String(b.dataset.host === host));
+      code.textContent = fixes[host].config; // text from a scan, shown as text
+      where.textContent = `Goes in ${HOSTS[host][1]}.`;
+    };
+    for (const host of hosts) {
+      const tab = el("button", "", HOSTS[host][0]);
+      tab.type = "button";
+      tab.dataset.host = host;
+      tab.addEventListener("click", () => choose(host));
+      tabs.append(tab);
+    }
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        copy.textContent = "Copied";
+        setTimeout(() => (copy.textContent = "Copy settings"), 1500);
+      } catch {}
+    });
+    code.tabIndex = 0;
+    code.setAttribute("aria-label", "Settings to paste");
+    section.append(note, tabs, code, where, copy);
+    choose(hosts.includes(chosenHost) ? chosenHost : hosts[0]);
+    return section;
   }
 
   fetch("reports.json", { cache: "no-cache" })
