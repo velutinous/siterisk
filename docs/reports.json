@@ -1,0 +1,329 @@
+{
+  "generated": "2026-12-05T01:57:08.309Z",
+  "reports": [
+    {
+      "site": "github.com",
+      "url": "https://github.com/",
+      "status": 200,
+      "points": 97,
+      "grade": "A",
+      "findings": [
+        {
+          "id": "no-sri",
+          "severity": "low",
+          "title": "Third-party scripts load without integrity checks",
+          "detail": "5 of 5 external scripts have no integrity attribute, for example https://github.githubassets.com/assets/high-contrast-cookie-ac9cacfb77ba97f4.js",
+          "fix": "Add integrity and crossorigin attributes, or host the scripts yourself."
+        },
+        {
+          "id": "no-permissions-policy",
+          "severity": "info",
+          "title": "No Permissions-Policy header",
+          "detail": "Embedded content is free to ask for the camera, microphone or location.",
+          "fix": "Add: Permissions-Policy: camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "site": "cloudflare.com",
+      "url": "https://www.cloudflare.com/",
+      "status": 200,
+      "points": 85,
+      "grade": "B",
+      "findings": [
+        {
+          "id": "csp-unsafe-inline",
+          "severity": "low",
+          "title": "Content-Security-Policy allows inline scripts",
+          "detail": "'unsafe-inline' removes most of the protection a policy gives against script injection.",
+          "fix": "Move inline scripts to files, or allow them with nonces or hashes."
+        },
+        {
+          "id": "csp-unsafe-eval",
+          "severity": "low",
+          "title": "Content-Security-Policy allows eval",
+          "detail": "'unsafe-eval' lets strings be run as code.",
+          "fix": "Remove 'unsafe-eval' from script-src."
+        },
+        {
+          "id": "cookie-not-secure",
+          "severity": "low",
+          "title": "Cookie \"_ga\" is missing the Secure flag",
+          "detail": "It can be sent over an unencrypted connection.",
+          "fix": "Add the Secure attribute."
+        },
+        {
+          "id": "cookie-no-samesite",
+          "severity": "low",
+          "title": "Cookie \"_ga\" has no SameSite attribute",
+          "detail": "It relies on browser defaults to stay out of cross-site requests.",
+          "fix": "Add SameSite=Lax, or Strict for session cookies."
+        },
+        {
+          "id": "no-sri",
+          "severity": "low",
+          "title": "Third-party scripts load without integrity checks",
+          "detail": "1 of 2 external scripts have no integrity attribute, for example https://ot.www.cloudflare.com/ot/scripttemplates/otSDKStub.js",
+          "fix": "Add integrity and crossorigin attributes, or host the scripts yourself."
+        }
+      ]
+    },
+    {
+      "site": "mozilla.org",
+      "url": "https://www.mozilla.org/en-US/",
+      "status": 200,
+      "points": 94,
+      "grade": "A",
+      "findings": [
+        {
+          "id": "csp-unsafe-inline",
+          "severity": "low",
+          "title": "Content-Security-Policy allows inline scripts",
+          "detail": "'unsafe-inline' removes most of the protection a policy gives against script injection.",
+          "fix": "Move inline scripts to files, or allow them with nonces or hashes."
+        },
+        {
+          "id": "csp-unsafe-eval",
+          "severity": "low",
+          "title": "Content-Security-Policy allows eval",
+          "detail": "'unsafe-eval' lets strings be run as code.",
+          "fix": "Remove 'unsafe-eval' from script-src."
+        },
+        {
+          "id": "no-permissions-policy",
+          "severity": "info",
+          "title": "No Permissions-Policy header",
+          "detail": "Embedded content is free to ask for the camera, microphone or location.",
+          "fix": "Add: Permissions-Policy: camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "site": "wikipedia.org",
+      "url": "https://www.wikipedia.org/",
+      "status": 200,
+      "points": 62,
+      "grade": "C",
+      "findings": [
+        {
+          "id": "no-csp",
+          "severity": "medium",
+          "title": "No Content-Security-Policy header",
+          "detail": "Nothing limits which scripts can run, so an injected script has free rein.",
+          "fix": "Add a Content-Security-Policy. Start with: default-src 'self'"
+        },
+        {
+          "id": "clickjacking",
+          "severity": "medium",
+          "title": "The page can be framed by other sites",
+          "detail": "Another site can load this one invisibly and trick visitors into clicking on it.",
+          "fix": "Add: Content-Security-Policy: frame-ancestors 'none' (or 'self')"
+        },
+        {
+          "id": "no-nosniff",
+          "severity": "low",
+          "title": "No X-Content-Type-Options: nosniff",
+          "detail": "Browsers may guess file types, which can turn an upload into a running script.",
+          "fix": "Add: X-Content-Type-Options: nosniff"
+        },
+        {
+          "id": "no-referrer-policy",
+          "severity": "low",
+          "title": "No Referrer-Policy header",
+          "detail": "Full page addresses, including any private parts, can be sent to other sites.",
+          "fix": "Add: Referrer-Policy: strict-origin-when-cross-origin"
+        },
+        {
+          "id": "server-version",
+          "severity": "low",
+          "title": "The Server header reveals a version number",
+          "detail": "Server: ATS/9.2.16",
+          "fix": "Hide the version so attackers can't match it to known bugs."
+        },
+        {
+          "id": "cookie-no-samesite",
+          "severity": "low",
+          "title": "Cookie \"WMF-Last-Access\" has no SameSite attribute",
+          "detail": "It relies on browser defaults to stay out of cross-site requests.",
+          "fix": "Add SameSite=Lax, or Strict for session cookies."
+        },
+        {
+          "id": "cookie-no-samesite",
+          "severity": "low",
+          "title": "Cookie \"WMF-Last-Access-Global\" has no SameSite attribute",
+          "detail": "It relies on browser defaults to stay out of cross-site requests.",
+          "fix": "Add SameSite=Lax, or Strict for session cookies."
+        },
+        {
+          "id": "cookie-no-samesite",
+          "severity": "low",
+          "title": "Cookie \"GeoIP\" has no SameSite attribute",
+          "detail": "It relies on browser defaults to stay out of cross-site requests.",
+          "fix": "Add SameSite=Lax, or Strict for session cookies."
+        },
+        {
+          "id": "no-permissions-policy",
+          "severity": "info",
+          "title": "No Permissions-Policy header",
+          "detail": "Embedded content is free to ask for the camera, microphone or location.",
+          "fix": "Add: Permissions-Policy: camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "site": "nodejs.org",
+      "url": "https://nodejs.org/en",
+      "status": 200,
+      "points": 74,
+      "grade": "C",
+      "findings": [
+        {
+          "id": "no-csp",
+          "severity": "medium",
+          "title": "No Content-Security-Policy header",
+          "detail": "Nothing limits which scripts can run, so an injected script has free rein.",
+          "fix": "Add a Content-Security-Policy. Start with: default-src 'self'"
+        },
+        {
+          "id": "clickjacking",
+          "severity": "medium",
+          "title": "The page can be framed by other sites",
+          "detail": "Another site can load this one invisibly and trick visitors into clicking on it.",
+          "fix": "Add: Content-Security-Policy: frame-ancestors 'none' (or 'self')"
+        },
+        {
+          "id": "no-referrer-policy",
+          "severity": "low",
+          "title": "No Referrer-Policy header",
+          "detail": "Full page addresses, including any private parts, can be sent to other sites.",
+          "fix": "Add: Referrer-Policy: strict-origin-when-cross-origin"
+        },
+        {
+          "id": "powered-by",
+          "severity": "low",
+          "title": "X-Powered-By reveals the technology in use",
+          "detail": "X-Powered-By: Next.js",
+          "fix": "Remove the X-Powered-By header."
+        },
+        {
+          "id": "no-permissions-policy",
+          "severity": "info",
+          "title": "No Permissions-Policy header",
+          "detail": "Embedded content is free to ask for the camera, microphone or location.",
+          "fix": "Add: Permissions-Policy: camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "site": "stackoverflow.com",
+      "url": "https://stackoverflow.com/questions",
+      "status": 403,
+      "points": 87,
+      "grade": "B",
+      "findings": [
+        {
+          "id": "no-hsts",
+          "severity": "medium",
+          "title": "No Strict-Transport-Security header",
+          "detail": "Browsers are not told to always use HTTPS, so a first visit can be downgraded.",
+          "fix": "Add: Strict-Transport-Security: max-age=31536000; includeSubDomains"
+        },
+        {
+          "id": "csp-unsafe-eval",
+          "severity": "low",
+          "title": "Content-Security-Policy allows eval",
+          "detail": "'unsafe-eval' lets strings be run as code.",
+          "fix": "Remove 'unsafe-eval' from script-src."
+        },
+        {
+          "id": "no-security-txt",
+          "severity": "info",
+          "title": "No security.txt file",
+          "detail": "Researchers who find a problem have no listed way to report it.",
+          "fix": "Publish /.well-known/security.txt with a contact address."
+        }
+      ]
+    },
+    {
+      "site": "bbc.co.uk",
+      "url": "https://www.bbc.co.uk/",
+      "status": 200,
+      "points": 97,
+      "grade": "A",
+      "findings": [
+        {
+          "id": "no-sri",
+          "severity": "low",
+          "title": "Third-party scripts load without integrity checks",
+          "detail": "55 of 55 external scripts have no integrity attribute, for example https://static.files.bbci.co.uk/core/bundle-vendor-optimizely.2bfa82918839199490db.js",
+          "fix": "Add integrity and crossorigin attributes, or host the scripts yourself."
+        }
+      ]
+    },
+    {
+      "site": "example.com",
+      "url": "https://example.com/",
+      "status": 200,
+      "points": 39,
+      "grade": "F",
+      "findings": [
+        {
+          "id": "no-https-redirect",
+          "severity": "high",
+          "title": "HTTP does not redirect to HTTPS",
+          "detail": "Visitors who type the address without https:// stay on an unencrypted connection.",
+          "fix": "Redirect every http:// request to https:// with a 301."
+        },
+        {
+          "id": "no-hsts",
+          "severity": "medium",
+          "title": "No Strict-Transport-Security header",
+          "detail": "Browsers are not told to always use HTTPS, so a first visit can be downgraded.",
+          "fix": "Add: Strict-Transport-Security: max-age=31536000; includeSubDomains"
+        },
+        {
+          "id": "no-csp",
+          "severity": "medium",
+          "title": "No Content-Security-Policy header",
+          "detail": "Nothing limits which scripts can run, so an injected script has free rein.",
+          "fix": "Add a Content-Security-Policy. Start with: default-src 'self'"
+        },
+        {
+          "id": "clickjacking",
+          "severity": "medium",
+          "title": "The page can be framed by other sites",
+          "detail": "Another site can load this one invisibly and trick visitors into clicking on it.",
+          "fix": "Add: Content-Security-Policy: frame-ancestors 'none' (or 'self')"
+        },
+        {
+          "id": "no-nosniff",
+          "severity": "low",
+          "title": "No X-Content-Type-Options: nosniff",
+          "detail": "Browsers may guess file types, which can turn an upload into a running script.",
+          "fix": "Add: X-Content-Type-Options: nosniff"
+        },
+        {
+          "id": "no-referrer-policy",
+          "severity": "low",
+          "title": "No Referrer-Policy header",
+          "detail": "Full page addresses, including any private parts, can be sent to other sites.",
+          "fix": "Add: Referrer-Policy: strict-origin-when-cross-origin"
+        },
+        {
+          "id": "no-permissions-policy",
+          "severity": "info",
+          "title": "No Permissions-Policy header",
+          "detail": "Embedded content is free to ask for the camera, microphone or location.",
+          "fix": "Add: Permissions-Policy: camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "id": "no-security-txt",
+          "severity": "info",
+          "title": "No security.txt file",
+          "detail": "Researchers who find a problem have no listed way to report it.",
+          "fix": "Publish /.well-known/security.txt with a contact address."
+        }
+      ]
+    }
+  ]
+}
