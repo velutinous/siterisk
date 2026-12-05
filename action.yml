@@ -1,0 +1,36 @@
+name: siterisk
+description: Scan a website for common security risks and fail the job when it finds serious ones.
+author: velutinous
+branding:
+  icon: shield
+  color: purple
+
+inputs:
+  url:
+    description: The website to scan, for example https://staging.example.com
+    required: true
+  fail-on:
+    description: "Fail at this severity or worse: high, medium, low or none."
+    default: high
+  deep:
+    description: Also look for exposed files such as .git and .env. Only for sites you own.
+    default: "false"
+
+outputs:
+  grade:
+    description: The grade, from A to F.
+    value: ${{ steps.scan.outputs.grade }}
+  points:
+    description: The score out of 100.
+    value: ${{ steps.scan.outputs.points }}
+
+runs:
+  using: composite
+  steps:
+    - id: scan
+      shell: bash
+      env:
+        SITERISK_URL: ${{ inputs.url }}
+        SITERISK_FAIL_ON: ${{ inputs.fail-on }}
+        SITERISK_DEEP: ${{ inputs.deep }}
+      run: node "$GITHUB_ACTION_PATH/scripts/action.js"

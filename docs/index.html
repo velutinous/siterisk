@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>siterisk: website security reports</title>
+<meta name="description" content="See how well-known websites score on common security checks, and scan your own site in seconds with siterisk.">
+<meta property="og:title" content="siterisk: website security reports">
+<meta property="og:description" content="Real security scans of well-known websites, graded A to F. Scan your own site in seconds.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔎</text></svg>">
+<style>
+  :root { --bg: #0d0d14; --panel: #16161f; --line: #ffffff14; --text: #e6e6f0; --muted: #9a9ab0; --purple: #7F5AF0; --green: #2CB67D;
+    --high: #ff6b81; --medium: #ffb454; --low: #5ccfe6; --info: #9a9ab0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text);
+    background: radial-gradient(circle at 15% 0%, #7f5af033, transparent 40%), radial-gradient(circle at 90% 10%, #2cb67d26, transparent 40%), var(--bg); min-height: 100vh; }
+  main { max-width: 1040px; margin: 0 auto; padding: 56px 20px 80px; }
+  h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.05; margin: 0 0 14px; letter-spacing: -0.02em; }
+  h1 span { background: linear-gradient(90deg, var(--purple), var(--green)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0 0 28px; }
+  .cmd { display: flex; align-items: center; gap: 12px; background: #000; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px;
+    font: 15px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; max-width: 640px; overflow-x: auto; }
+  .cmd code { flex: 1; white-space: nowrap; }
+  .cmd code::before { content: "$ "; color: var(--green); }
+  button { font: inherit; cursor: pointer; }
+  .copy { background: var(--purple); color: #fff; border: 0; border-radius: 9px; padding: 7px 14px; font: 600 14px system-ui, sans-serif; }
+  .copy:hover { filter: brightness(1.1); }
+  .links { margin: 18px 0 0; display: flex; gap: 18px; flex-wrap: wrap; }
+  a { color: #a78bfa; }
+  h2 { margin: 56px 0 6px; font-size: 24px; }
+  .sub { color: var(--muted); margin: 0 0 20px; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .site { text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; color: inherit; transition: border-color .15s, transform .15s; }
+  .site:hover { border-color: #ffffff33; transform: translateY(-2px); }
+  .site[aria-pressed="true"] { border-color: var(--purple); box-shadow: 0 0 0 3px #7f5af033; }
+  .site:focus-visible, .copy:focus-visible, a:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  .grade { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; font: 800 28px system-ui, sans-serif; color: #0d0d14; margin-bottom: 12px; }
+  .g-A { background: var(--green); } .g-B { background: #8bd450; } .g-C { background: var(--medium); } .g-D { background: #ff8c5a; } .g-F { background: var(--high); }
+  .site b { display: block; overflow-wrap: anywhere; }
+  .site small { color: var(--muted); }
+  .report { margin-top: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+  .report header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+  .report header .grade { margin: 0; }
+  .report h3 { margin: 0; font-size: 20px; overflow-wrap: anywhere; }
+  .counts { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
+  .finding { border-top: 1px solid var(--line); padding: 16px 0 4px; }
+  .tag { display: inline-block; font: 700 11px system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; margin-right: 10px; color: #0d0d14; }
+  .t-high { background: var(--high); } .t-medium { background: var(--medium); } .t-low { background: var(--low); } .t-info { background: var(--info); }
+  .finding p { margin: 6px 0; color: var(--muted); overflow-wrap: anywhere; }
+  .finding .fix { color: var(--text); }
+  .fix b { color: var(--green); }
+  .clean { color: var(--green); font-weight: 600; }
+  .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .checks div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .checks b { display: block; margin-bottom: 4px; }
+  .checks span { color: var(--muted); font-size: 14px; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 20px; }
+  @media (prefers-reduced-motion: reduce) { .site { transition: none; } .site:hover { transform: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>How exposed is<br><span>your website?</span></h1>
+  <p class="lead">siterisk scans any website for common security risks in a few seconds. You get a grade from A to F and a plain-English fix for every finding.</p>
+
+  <div class="cmd">
+    <code id="command">npx github:velutinous/siterisk your-site.com</code>
+    <button class="copy" id="copy" type="button">Copy</button>
+  </div>
+  <p class="links">
+    <a href="https://github.com/velutinous/siterisk">View on GitHub</a>
+    <a href="https://github.com/velutinous/siterisk#use-it-in-ci">Run it on every deploy</a>
+  </p>
+
+  <h2>Real reports from well-known sites</h2>
+  <p class="sub" id="updated">Loading reports…</p>
+  <div class="grid" id="sites"></div>
+  <section class="report" id="report" aria-live="polite" hidden></section>
+
+  <h2>What it checks</h2>
+  <p class="sub">The mistakes that are common, visible from outside, and quick to fix.</p>
+  <div class="checks">
+    <div><b>🔒 Encryption</b><span>HTTPS everywhere, HSTS, certificate expiry, outdated TLS.</span></div>
+    <div><b>🧱 Browser protections</b><span>Content-Security-Policy, clickjacking, MIME sniffing, referrer and permissions policies.</span></div>
+    <div><b>🍪 Cookies</b><span>Secure, HttpOnly and SameSite on every cookie, with session cookies weighted higher.</span></div>
+    <div><b>📄 Page content</b><span>Mixed content, insecure forms, third-party scripts without integrity checks.</span></div>
+    <div><b>🕵️ Information leaks</b><span>Server version numbers, technology headers, dangerous CORS settings.</span></div>
+    <div><b>📂 Exposed files</b><span>Public .git folders, .env files and config backups, on sites you own.</span></div>
+  </div>
+
+  <footer>
+    A good grade means the common, visible mistakes are absent. It does not mean a site is secure, and it is not a penetration test.
+    These reports are passive scans of public pages, refreshed automatically, and reflect what each site returned at scan time.
+    Built by <a href="https://github.com/velutinous">Luca</a>. MIT licensed.
+  </footer>
+</main>
+
+<script>
+  const el = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text; // scan results are untrusted text, never HTML
+    return node;
+  };
+  const GRADES = ["A", "B", "C", "D", "F"];
+  const LEVELS = ["high", "medium", "low", "info"];
+  const safeGrade = (g) => (GRADES.includes(g) ? g : "F");
+
+  document.getElementById("copy").addEventListener("click", async (event) => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById("command").textContent);
+      event.target.textContent = "Copied";
+      setTimeout(() => (event.target.textContent = "Copy"), 1500);
+    } catch {}
+  });
+
+  function showReport(report, button) {
+    document.querySelectorAll(".site").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+    const box = document.getElementById("report");
+    box.replaceChildren();
+    const header = el("header");
+    header.append(el("div", `grade g-${safeGrade(report.grade)}`, safeGrade(report.grade)));
+    const title = el("div");
+    title.append(el("h3", "", report.site));
+    const count = (level) => report.findings.filter((f) => f.severity === level).length;
+    title.append(el("p", "counts", `${Number(report.points) || 0}/100 · ${count("high")} high, ${count("medium")} medium, ${count("low")} low, ${count("info")} info`));
+    header.append(title);
+    box.append(header);
+    if (!report.findings.length) box.append(el("p", "clean", "No problems found."));
+    for (const f of report.findings) {
+      const level = LEVELS.includes(f.severity) ? f.severity : "info";
+      const item = el("div", "finding");
+      const head = el("div");
+      head.append(el("span", `tag t-${level}`, level), el("strong", "", f.title));
+      const fix = el("p", "fix");
+      fix.append(el("b", "", "Fix: "), document.createTextNode(f.fix));
+      item.append(head, el("p", "", f.detail), fix);
+      box.append(item);
+    }
+    box.hidden = false;
+  }
+
+  fetch("reports.json", { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then(({ generated, reports }) => {
+      const date = new Date(generated);
+      document.getElementById("updated").textContent = `Scanned ${isNaN(date) ? "recently" : date.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}. Pick a site to see its full report.`;
+      const grid = document.getElementById("sites");
+      const order = [...reports].sort((a, b) => b.points - a.points);
+      order.forEach((report) => {
+        const button = el("button", "site");
+        button.type = "button";
+        button.setAttribute("aria-pressed", "false");
+        button.append(el("div", `grade g-${safeGrade(report.grade)}`, safeGrade(report.grade)), el("b", "", report.site), el("small", "", `${report.findings.length} finding${report.findings.length === 1 ? "" : "s"}`));
+        button.addEventListener("click", () => showReport(report, button));
+        grid.append(button);
+      });
+      const middle = order[Math.floor(order.length / 2)];
+      if (middle) showReport(middle, grid.children[order.indexOf(middle)]);
+    })
+    .catch(() => {
+      document.getElementById("updated").textContent = "Reports are being generated. Check back in a minute, or run the command above on your own site.";
+    });
+</script>
+</body>
+</html>

@@ -14,6 +14,10 @@
   <a href="https://github.com/velutinous/siterisk/stargazers"><img src="https://img.shields.io/github/stars/velutinous/siterisk?color=7F5AF0" alt="Stars" /></a>
 </p>
 
+<p align="center">
+  <a href="https://velutinous.github.io/siterisk/"><b>See live reports for well-known sites →</b></a>
+</p>
+
 ---
 
 ## Try it
@@ -69,11 +73,20 @@ siterisk <url> [options]
 
 ## Use it in CI
 
-Fail a deployment when the live site picks up a serious problem:
+Add it to a GitHub Actions workflow to check a site after every deploy. The grade and findings appear on the job's summary page, and the job fails when a serious problem shows up:
 
 ```yaml
 - name: Security check
-  run: npx github:velutinous/siterisk https://staging.example.com --fail-on medium
+  uses: velutinous/siterisk@main
+  with:
+    url: https://staging.example.com
+    fail-on: medium
+```
+
+It also sets `grade` and `points` outputs for later steps. On any other CI system, use the command line:
+
+```bash
+npx github:velutinous/siterisk https://staging.example.com --fail-on medium
 ```
 
 Exit codes: `0` passed, `1` findings at or above the chosen level, `2` the site could not be scanned.
