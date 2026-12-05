@@ -1,0 +1,14 @@
+{
+  "name": "siterisk",
+  "version": "1.0.0",
+  "description": "Scan a website for common security risks from your terminal. Zero dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "siterisk": "bin/siterisk.js" },
+  "exports": "./lib/scan.js",
+  "files": ["bin", "lib"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "repository": "github:bossalone/siterisk",
+  "keywords": ["security", "scanner", "security-headers", "csp", "hsts", "cli", "website", "audit"]
+}
