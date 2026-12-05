@@ -9,6 +9,6 @@
   "files": ["bin", "lib"],
   "scripts": { "test": "node --test" },
   "engines": { "node": ">=20" },
-  "repository": "github:bossalone/siterisk",
+  "repository": "github:velutinous/siterisk",
   "keywords": ["security", "scanner", "security-headers", "csp", "hsts", "cli", "website", "audit"]
 }

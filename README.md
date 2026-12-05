@@ -8,10 +8,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/bossalone/siterisk/actions/workflows/test.yml"><img src="https://github.com/bossalone/siterisk/actions/workflows/test.yml/badge.svg" alt="Tests" /></a>
+  <a href="https://github.com/velutinous/siterisk/actions/workflows/test.yml"><img src="https://github.com/velutinous/siterisk/actions/workflows/test.yml/badge.svg" alt="Tests" /></a>
   <img src="https://img.shields.io/badge/dependencies-0-2CB67D" alt="Zero dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-7F5AF0" alt="MIT license" />
-  <a href="https://github.com/bossalone/siterisk/stargazers"><img src="https://img.shields.io/github/stars/bossalone/siterisk?color=7F5AF0" alt="Stars" /></a>
+  <a href="https://github.com/velutinous/siterisk/stargazers"><img src="https://img.shields.io/github/stars/velutinous/siterisk?color=7F5AF0" alt="Stars" /></a>
 </p>
 
 ---
@@ -19,7 +19,7 @@
 ## Try it
 
 ```bash
-npx github:bossalone/siterisk example.com
+npx github:velutinous/siterisk example.com
 ```
 
 ```
@@ -73,7 +73,7 @@ Fail a deployment when the live site picks up a serious problem:
 
 ```yaml
 - name: Security check
-  run: npx github:bossalone/siterisk https://staging.example.com --fail-on medium
+  run: npx github:velutinous/siterisk https://staging.example.com --fail-on medium
 ```
 
 Exit codes: `0` passed, `1` findings at or above the chosen level, `2` the site could not be scanned.
@@ -102,7 +102,7 @@ A good grade means the common, visible mistakes are absent. It does not mean a s
 npm test
 ```
 
-Every check is a pure function of a snapshot of the site, so the tests run without the network. Ideas for new checks are welcome in the [issues](https://github.com/bossalone/siterisk/issues).
+Every check is a pure function of a snapshot of the site, so the tests run without the network. Ideas for new checks are welcome in the [issues](https://github.com/velutinous/siterisk/issues).
 
 ## License
 
